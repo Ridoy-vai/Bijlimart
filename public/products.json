@@ -1,0 +1,382 @@
+[
+  {
+    "core_identity": {
+      "product_id": "PROD-2026-ELE-001",
+      "asin": "B0C111AAA1",
+      "spu_id": "SPU-100101",
+      "sku": "SAM-S24U-512-BLK",
+      "title": "Samsung Galaxy S24 Ultra 512GB - Titanium Black",
+      "slug": "samsung-galaxy-s24-ultra-512gb-titanium-black",
+      "brand": {
+        "brand_id": "BR-001",
+        "brand_name": "Samsung",
+        "official_store_url": "https://amazon.com"
+      },
+      "categories": {
+        "primary_category_id": "CAT-Electronics",
+        "sub_category_id": "CAT-Smartphones",
+        "browse_node_id": "2335752011",
+        "category_path": "Electronics > Cell Phones > Smartphones"
+      }
+    },
+    "commercial_data": {
+      "price": {
+        "mrp_original": 1299.99,
+        "current_retail_price": 1149.99,
+        "currency": "USD",
+        "discount_percentage": 11.53,
+        "tax_code": "TAX-US-ELEC",
+        "is_tax_inclusive": false
+      },
+      "inventory": {
+        "warehouse_id": "WH-CA-02",
+        "stock_quantity": 85,
+        "safety_stock_limit": 10,
+        "is_out_of_stock": false,
+        "max_order_quantity_per_user": 2
+      },
+      "supplier_vendor_info": {
+        "vendor_id": "VEND-ALI-551",
+        "vendor_name": "Seoul Global Trading",
+        "moq_minimum_order_quantity": 5,
+        "lead_time_days": 5
+      }
+    },
+    "product_details": {
+      "short_description": "Experience peak mobile technology with Galaxy AI.",
+      "long_description": "The Samsung Galaxy S24 Ultra redefines smartphone experience with Snapdragon 8 Gen 3 and 200MP camera.",
+      "bullet_points": [
+        "200MP Main Camera",
+        "Galaxy AI features",
+        "Titanium frame",
+        "120Hz AMOLED display"
+      ],
+      "specifications": [
+        { "name": "Processor", "value": "Snapdragon 8 Gen 3" },
+        { "name": "RAM", "value": "12 GB" },
+        { "name": "Storage", "value": "512 GB" },
+        { "name": "Battery", "value": "5000 mAh" }
+      ]
+    },
+    "media_assets": {
+      "main_image_url": "https://unsplash.com",
+      "gallery_image_urls": ["https://unsplash.com"],
+      "video_assets": []
+    }
+  },
+
+  {
+    "core_identity": {
+      "product_id": "PROD-2026-FAS-002",
+      "asin": "B0C222BBB2",
+      "spu_id": "SPU-200202",
+      "sku": "NIK-AIR-M10-WHT",
+      "title": "Nike Air Max 90 Men's Sneakers - Triple White",
+      "slug": "nike-air-max-90-mens-sneakers-triple-white",
+      "brand": {
+        "brand_id": "BR-025",
+        "brand_name": "Nike",
+        "official_store_url": "https://amazon.com"
+      },
+      "categories": {
+        "primary_category_id": "CAT-Shoes",
+        "sub_category_id": "CAT-Mens-Sneakers",
+        "browse_node_id": "679255011",
+        "category_path": "Clothing & Shoes > Men > Shoes > Sneakers"
+      }
+    },
+    "commercial_data": {
+      "price": {
+        "mrp_original": 130.0,
+        "current_retail_price": 130.0,
+        "currency": "USD",
+        "discount_percentage": 0.0,
+        "tax_code": "TAX-US-APPAREL",
+        "is_tax_inclusive": false
+      },
+      "inventory": {
+        "warehouse_id": "WH-NY-05",
+        "stock_quantity": 210,
+        "safety_stock_limit": 15,
+        "is_out_of_stock": false,
+        "max_order_quantity_per_user": 3
+      },
+      "supplier_vendor_info": {
+        "vendor_id": "VEND-ALI-902",
+        "vendor_name": "Nike Distribution",
+        "moq_minimum_order_quantity": 20,
+        "lead_time_days": 3
+      }
+    },
+    "product_details": {
+      "short_description": "Classic Nike Air Max 90 design.",
+      "long_description": "Iconic Waffle sole with stitched overlays and Max Air unit.",
+      "bullet_points": [
+        "Max Air unit",
+        "Padded collar",
+        "Rubber outsole"
+      ],
+      "specifications": [
+        { "name": "Style", "value": "CN8490-100" },
+        { "name": "Material", "value": "Leather" }
+      ]
+    },
+    "media_assets": {
+      "main_image_url": "https://unsplash.com",
+      "gallery_image_urls": [],
+      "video_assets": []
+    }
+  },
+
+  {
+    "core_identity": {
+      "product_id": "PROD-2026-APP-003",
+      "asin": "B0C333CCC3",
+      "spu_id": "SPU-300303",
+      "sku": "APL-MBP14-M3-SVR",
+      "title": "Apple MacBook Pro 14-inch M3 Chip 16GB/512GB - Silver",
+      "slug": "apple-macbook-pro-14-inch-m3-chip-16gb-512gb-silver",
+      "brand": {
+        "brand_id": "BR-002",
+        "brand_name": "Apple",
+        "official_store_url": "https://amazon.com"
+      },
+      "categories": {
+        "primary_category_id": "CAT-Electronics",
+        "sub_category_id": "CAT-Laptops",
+        "browse_node_id": "565108",
+        "category_path": "Electronics > Computers > Laptops"
+      }
+    },
+    "commercial_data": {
+      "price": {
+        "mrp_original": 1599.0,
+        "current_retail_price": 1499.0,
+        "currency": "USD",
+        "discount_percentage": 6.25,
+        "tax_code": "TAX-US-ELEC",
+        "is_tax_inclusive": false
+      },
+      "inventory": {
+        "warehouse_id": "WH-TX-01",
+        "stock_quantity": 40,
+        "safety_stock_limit": 5,
+        "is_out_of_stock": false,
+        "max_order_quantity_per_user": 1
+      },
+      "supplier_vendor_info": {
+        "vendor_id": "VEND-ALI-112",
+        "vendor_name": "Apple Supply Corp",
+        "moq_minimum_order_quantity": 2,
+        "lead_time_days": 4
+      }
+    },
+    "product_details": {
+      "short_description": "Powerful MacBook Pro with M3 chip.",
+      "long_description": "High performance laptop for creative and professional work.",
+      "bullet_points": [
+        "M3 Chip",
+        "22-hour battery",
+        "Liquid Retina XDR"
+      ],
+      "specifications": [
+        { "name": "Chip", "value": "Apple M3" },
+        { "name": "RAM", "value": "16 GB" }
+      ]
+    },
+    "media_assets": {
+      "main_image_url": "https://unsplash.com",
+      "gallery_image_urls": [],
+      "video_assets": []
+    }
+  },
+
+  {
+    "core_identity": {
+      "product_id": "PROD-2026-HOM-004",
+      "asin": "B0C444DDD4",
+      "spu_id": "SPU-400404",
+      "sku": "NES-VERT-EVO-BLK",
+      "title": "Nespresso Vertuo Next Coffee and Espresso Machine by De'Longhi",
+      "slug": "nespresso-vertuo-next-coffee-and-espresso-machine",
+      "brand": {
+        "brand_id": "BR-102",
+        "brand_name": "Nespresso",
+        "official_store_url": "https://amazon.com"
+      },
+      "categories": {
+        "primary_category_id": "CAT-Home-Kitchen",
+        "sub_category_id": "CAT-Coffee-Machines",
+        "browse_node_id": "289745",
+        "category_path": "Home & Kitchen > Kitchen Appliances > Coffee Makers"
+      }
+    },
+    "commercial_data": {
+      "price": {
+        "mrp_original": 179.0,
+        "current_retail_price": 149.0,
+        "currency": "USD",
+        "discount_percentage": 16.76,
+        "tax_code": "TAX-US-APPLIANCE",
+        "is_tax_inclusive": false
+      },
+      "inventory": {
+        "warehouse_id": "WH-IL-03",
+        "stock_quantity": 150,
+        "safety_stock_limit": 12,
+        "is_out_of_stock": false,
+        "max_order_quantity_per_user": 2
+      },
+      "supplier_vendor_info": {
+        "vendor_id": "VEND-ALI-223",
+        "vendor_name": "De'Longhi Appliances",
+        "moq_minimum_order_quantity": 10,
+        "lead_time_days": 6
+      }
+    },
+    "product_details": {
+      "short_description": "Single-serve coffee machine.",
+      "long_description": "Makes coffee and espresso with barcode pod system.",
+      "bullet_points": [
+        "Centrifusion technology",
+        "Fast heat-up",
+        "Automatic capsule ejection"
+      ],
+      "specifications": [
+        { "name": "Water Tank", "value": "37 oz" },
+        { "name": "Power", "value": "1500W" }
+      ]
+    },
+    "media_assets": {
+      "main_image_url": "https://unsplash.com",
+      "gallery_image_urls": [],
+      "video_assets": []
+    }
+  },
+
+  {
+    "core_identity": {
+      "product_id": "PROD-2026-WAT-005",
+      "asin": "B0C555EEE5",
+      "spu_id": "SPU-500505",
+      "sku": "SON-WH1000XM5-SVR",
+      "title": "Sony WH-1000XM5 Wireless Noise Canceling Headphones - Silver",
+      "slug": "sony-wh-1000xm5-wireless-noise-canceling-headphones-silver",
+      "brand": {
+        "brand_id": "BR-003",
+        "brand_name": "Sony",
+        "official_store_url": "https://amazon.com"
+      },
+      "categories": {
+        "primary_category_id": "CAT-Electronics",
+        "sub_category_id": "CAT-Headphones",
+        "browse_node_id": "12097476011",
+        "category_path": "Electronics > Audio > Headphones > Over-Ear"
+      }
+    },
+    "commercial_data": {
+      "price": {
+        "mrp_original": 399.99,
+        "current_retail_price": 348.0,
+        "currency": "USD",
+        "discount_percentage": 13.0,
+        "tax_code": "TAX-US-ELEC",
+        "is_tax_inclusive": false
+      },
+      "inventory": {
+        "warehouse_id": "WH-CA-02",
+        "stock_quantity": 310,
+        "safety_stock_limit": 20,
+        "is_out_of_stock": false,
+        "max_order_quantity_per_user": 2
+      },
+      "supplier_vendor_info": {
+        "vendor_id": "VEND-ALI-884",
+        "vendor_name": "Sony Electronics Inc",
+        "moq_minimum_order_quantity": 5,
+        "lead_time_days": 3
+      }
+    },
+    "product_details": {
+      "short_description": "Noise cancelling headphones.",
+      "long_description": "Industry-leading ANC with 30-hour battery life.",
+      "bullet_points": [
+        "30-hour battery",
+        "Lightweight design",
+        "Bluetooth 5.2"
+      ],
+      "specifications": [
+        { "name": "Battery Life", "value": "30 Hours" },
+        { "name": "Bluetooth", "value": "v5.2" }
+      ]
+    },
+    "media_assets": {
+      "main_image_url": "https://unsplash.com",
+      "gallery_image_urls": [],
+      "video_assets": []
+    }
+  },
+
+  {
+    "core_identity": {
+      "product_id": "PROD-2026-FIT-006",
+      "asin": "B0C666FFF6",
+      "spu_id": "SPU-600606",
+      "sku": "FIT-CHRG6-BLK",
+      "title": "Fitbit Charge 6 Fitness Tracker with Google Apps - Black",
+      "slug": "fitbit-charge-6-fitness-tracker-with-google-apps",
+      "brand": {
+        "brand_id": "BR-040",
+        "brand_name": "Fitbit",
+        "official_store_url": "https://amazon.com"
+      },
+      "categories": {
+        "primary_category_id": "CAT-Electronics",
+        "sub_category_id": "CAT-Wearables",
+        "browse_node_id": "10048700011",
+        "category_path": "Electronics > Technology > Wearables > Fitness Trackers"
+      }
+    },
+    "commercial_data": {
+      "price": {
+        "mrp_original": 159.95,
+        "current_retail_price": 139.95,
+        "currency": "USD",
+        "discount_percentage": 12.5,
+        "tax_code": "TAX-US-ELEC",
+        "is_tax_inclusive": false
+      },
+      "inventory": {
+        "warehouse_id": "WH-TX-01",
+        "stock_quantity": 500,
+        "safety_stock_limit": 30,
+        "is_out_of_stock": false,
+        "max_order_quantity_per_user": 5
+      },
+      "supplier_vendor_info": {
+        "vendor_id": "VEND-ALI-115",
+        "vendor_name": "Google LLC Supply",
+        "moq_minimum_order_quantity": 50,
+        "lead_time_days": 5
+      }
+    },
+    "product_details": {
+      "short_description": "Fitness tracker with Google apps.",
+      "long_description": "Tracks heart rate, sleep, and workouts with GPS.",
+      "bullet_points": [
+        "Built-in GPS",
+        "7-day battery",
+        "Water resistant"
+      ],
+      "specifications": [
+        { "name": "Screen Size", "value": "1.04 inches" },
+        { "name": "Sensors", "value": "Heart Rate, SpO2, ECG" }
+      ]
+    },
+    "media_assets": {
+      "main_image_url": "https://unsplash.com",
+      "gallery_image_urls": [],
+      "video_assets": []
+    }
+  }
+]
