@@ -15,7 +15,9 @@ const FeaturedProducts = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await fetch('http://localhost:2000/products');
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_PROD}/products`, {
+          cache: "no-store", // always fresh data
+        });
         const data = await res.json();
         setAllProducts(data || []);
       } catch (error) {
