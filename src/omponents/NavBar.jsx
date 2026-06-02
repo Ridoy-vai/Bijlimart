@@ -6,6 +6,7 @@ import { PiLightningFill } from "react-icons/pi";
 import { HiOutlineShoppingCart } from "react-icons/hi2";
 import { HiMenuAlt3 } from "react-icons/hi";
 import { useState } from "react";
+import Link from "next/link";
 
 const Navbar = () => {
   const [openMenu, setOpenMenu] = useState(false);
@@ -27,11 +28,13 @@ const Navbar = () => {
 
           {/* Logo */}
           <div className="shrink-0">
+            <Link href="/">
             <img
               src="https://bijlimart.borbila.net/wp-content/uploads/2026/02/logo.png"
               alt="BijliMart"
               className="w-[140px] sm:w-[160px] lg:w-[180px] object-contain"
             />
+            </Link>
           </div>
 
           {/* Search */}
@@ -51,7 +54,20 @@ const Navbar = () => {
 
         {/* DESKTOP RIGHT SIDE */}
         <div className="hidden lg:flex items-center gap-8">
-
+          <Link href="/addProduct">
+          <button className="flex items-center gap-3 group">
+            <BsGift className="text-[#F15A24] text-2xl" />
+            <div className="text-left leading-tight">
+              <h3 className="text-[16px] font-bold text-[#1F2937]">
+                Add Product
+              </h3>
+              <p className="text-[13px] text-gray-500">
+                Product Management
+              </p>
+            </div>
+          </button>
+          </Link>
+l
           {/* Offers */}
           <button className="flex items-center gap-3 group">
             <BsGift className="text-[#F15A24] text-2xl" />
