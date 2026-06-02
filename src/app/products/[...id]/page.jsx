@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 const ProductDetails = () => {
   const params = useParams(); // URL থেকে params নিচ্ছি
   const id = params.id; // আপনার ফোল্ডার নাম [id] হলে এখানে id হবে
+  console.log("Product ID from URL:", id); // Debugging: ID সঠিকভাবে আসছে কিনা চেক করছি
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -15,7 +16,10 @@ const ProductDetails = () => {
 
     const fetchProduct = async () => {
       try {
-        const res = await fetch(`http://localhost:2000/products/${id}`);
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL_PROD}/products/${id}`
+        );
+
         const data = await res.json();
         setProduct(data);
       } catch (error) {
@@ -58,7 +62,7 @@ const ProductDetails = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 py-10 bg-gray-50 min-h-screen">
       <div className="grid lg:grid-cols-2 gap-12 bg-white p-8 rounded-2xl shadow-sm">
-        
+
         {/* Product Image Section */}
         <div>
           <div className="border rounded-xl overflow-hidden bg-white p-4">
@@ -90,14 +94,14 @@ const ProductDetails = () => {
           </div>
 
           <h1 className="text-4xl font-extrabold text-gray-900 leading-tight">{title}</h1>
-          
+
           <div className="flex items-center gap-6 mt-4 pb-6 border-b border-gray-100">
             <p className="text-gray-500">
               Brand: <span className="font-bold text-gray-800">{brand}</span>
             </p>
             <div className="flex items-center gap-1 bg-yellow-50 px-2 py-1 rounded">
-               <span className="text-yellow-500 text-lg">★</span>
-               <span className="font-bold text-gray-700">{rating}</span>
+              <span className="text-yellow-500 text-lg">★</span>
+              <span className="font-bold text-gray-700">{rating}</span>
             </div>
             <p className="text-sm text-gray-400">SKU: {inventory?.sku}</p>
           </div>
