@@ -4,9 +4,8 @@ import { useParams } from "next/navigation"; // useParams ব্যবহার 
 import { useEffect, useState } from "react";
 
 const ProductDetails = () => {
-  const params = useParams(); // URL থেকে params নিচ্ছি
-  const id = params.id; // আপনার ফোল্ডার নাম [id] হলে এখানে id হবে
-  console.log("Product ID from URL:", id); // Debugging: ID সঠিকভাবে আসছে কিনা চেক করছি
+  const params = useParams();
+  const id = params.id;
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -20,10 +19,14 @@ const ProductDetails = () => {
           `${process.env.NEXT_PUBLIC_API_URL_PROD}/products/${id}`
         );
 
+        if (!res.ok) {
+          throw new Error(`Failed to fetch product (status ${res.status})`);
+        }
+
         const data = await res.json();
         setProduct(data);
-      } catch (error) {
-        console.error("Error fetching product:", error);
+      } catch {
+        setProduct(null);
       } finally {
         setLoading(false);
       }

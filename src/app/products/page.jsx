@@ -5,12 +5,15 @@ const Products = async () => {
 
     try {
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_PROD}/products`, {
-            cache: "no-store", // always fresh data
+            cache: "no-store",
         });
 
+        if (!res.ok) {
+            throw new Error(`Failed to fetch products (status ${res.status})`);
+        }
+
         AllProducts = await res.json();
-    } catch (error) {
-        console.log("Error fetching products:", error);
+    } catch {
         AllProducts = [];
     }
 
