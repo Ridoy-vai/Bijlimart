@@ -207,12 +207,17 @@ export default function ProductAddForm() {
       });
 
       if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err?.error || "Server error");
+        let errorMessage = `Server error (HTTP ${res.status})`;
+        try {
+          const errBody = await res.json();
+          if (errBody?.error) errorMessage = errBody.error;
+        } catch {
+          // Response body is not JSON — use the default HTTP status message
+        }
+        throw new Error(errorMessage);
       }
 
-      const result = await res.json();
-      console.log("Product added:", result);
+      await res.json();
       showToast("Product added successfully!");
 
       // Reset form after successful submit
