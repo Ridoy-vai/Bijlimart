@@ -2,15 +2,27 @@ import Link from "next/link";
 
 const LatestProducts = async () => {
   let AllProducts = [];
+  let fetchError = null;
 
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_PROD}/products`, {
-      cache: "no-store", // always fresh data
+      cache: "no-store",
     });
 
-    AllProducts = await res.json();
+    if (!res.ok) {
+      throw new Error(`Failed to load latest products (HTTP ${res.status})`);
+    }
+
+    const data = await res.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("Unexpected response format from products API");
+    }
+
+    AllProducts = data;
   } catch (error) {
-    console.log("Error fetching products:", error);
+    console.error("Error fetching latest products:", error);
+    fetchError = error.message || "Something went wrong while loading latest products";
     AllProducts = [];
   }
 
@@ -32,7 +44,18 @@ const LatestProducts = async () => {
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 border-l border-t border-gray-100">
 
-          {AllProducts.length === 0 ? (
+          {fetchError ? (
+            <div className="col-span-full flex items-center justify-center py-20">
+              <div className="text-center border border-dashed border-red-300 rounded-lg p-10 bg-red-50 w-full">
+                <h3 className="text-red-600 text-lg font-semibold">
+                  Failed to Load Products
+                </h3>
+                <p className="text-red-500 text-sm mt-2">
+                  {fetchError}
+                </p>
+              </div>
+            </div>
+          ) : AllProducts.length === 0 ? (
             <div className="col-span-full flex items-center justify-center py-20">
               <div className="text-center border border-dashed border-gray-300 rounded-lg p-10 bg-gray-50 w-full">
                 <h3 className="text-gray-500 text-lg font-semibold">

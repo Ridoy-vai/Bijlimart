@@ -11,17 +11,30 @@ import 'swiper/css/navigation';
 
 const FeaturedProducts = () => {
   const [AllProducts, setAllProducts] = useState([]);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_PROD}/products`, {
-          cache: "no-store", // always fresh data
+          cache: "no-store",
         });
+
+        if (!res.ok) {
+          throw new Error(`Failed to load featured products (HTTP ${res.status})`);
+        }
+
         const data = await res.json();
-        setAllProducts(data || []);
-      } catch (error) {
-        console.log(error);
+
+        if (!Array.isArray(data)) {
+          throw new Error("Unexpected response format from products API");
+        }
+
+        setAllProducts(data);
+        setError(null);
+      } catch (err) {
+        console.error("Error fetching featured products:", err);
+        setError(err.message || "Something went wrong while loading featured products");
         setAllProducts([]);
       }
     };
@@ -62,7 +75,14 @@ const FeaturedProducts = () => {
           }}
           className="pb-12"
         >
-          {AllProducts.length === 0 ? (
+          {error ? (
+            <SwiperSlide>
+              <div className="text-center py-10 w-full">
+                <p className="text-red-600 font-semibold">Failed to Load Featured Products</p>
+                <p className="text-red-500 text-sm mt-1">{error}</p>
+              </div>
+            </SwiperSlide>
+          ) : AllProducts.length === 0 ? (
             <SwiperSlide>
               <div className="text-center text-gray-500 py-10 w-full">
                 No featured products found

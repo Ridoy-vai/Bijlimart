@@ -4,12 +4,12 @@ import { useParams } from "next/navigation"; // useParams ব্যবহার 
 import { useEffect, useState } from "react";
 
 const ProductDetails = () => {
-  const params = useParams(); // URL থেকে params নিচ্ছি
-  const id = params.id; // আপনার ফোল্ডার নাম [id] হলে এখানে id হবে
-  console.log("Product ID from URL:", id); // Debugging: ID সঠিকভাবে আসছে কিনা চেক করছি
+  const params = useParams();
+  const id = params.id;
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     if (!id) return;
@@ -20,10 +20,30 @@ const ProductDetails = () => {
           `${process.env.NEXT_PUBLIC_API_URL_PROD}/products/${id}`
         );
 
+        if (res.status === 404) {
+          setProduct(null);
+          setError(null);
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error(`Server error (HTTP ${res.status})`);
+        }
+
         const data = await res.json();
+
+        if (!data || typeof data !== "object" || !data.title) {
+          setProduct(null);
+          setError(null);
+          return;
+        }
+
         setProduct(data);
-      } catch (error) {
-        console.error("Error fetching product:", error);
+        setError(null);
+      } catch (err) {
+        console.error("Error fetching product:", err);
+        setError(err.message || "Something went wrong while loading the product");
+        setProduct(null);
       } finally {
         setLoading(false);
       }
@@ -37,6 +57,15 @@ const ProductDetails = () => {
       <div className="flex justify-center items-center min-h-screen">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600"></div>
         <span className="ml-3 text-xl font-semibold">Loading...</span>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="text-center py-20">
+        <h2 className="text-red-600 text-xl font-bold">Failed to Load Product</h2>
+        <p className="text-red-500 text-sm mt-2">{error}</p>
       </div>
     );
   }
