@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { createProduct } from "@/lib/api";
 
 const CATEGORIES = [
   "Smartphones", "Laptops", "Gaming Laptop", "Headphones",
@@ -200,22 +201,8 @@ export default function ProductAddForm() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_PROD}/products`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(doc),
-      });
-
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err?.error || "Server error");
-      }
-
-      const result = await res.json();
-      console.log("Product added:", result);
+      await createProduct(doc);
       showToast("Product added successfully!");
-
-      // Reset form after successful submit
       handleReset();
     } catch (err) {
       console.error("Error adding product:", err);

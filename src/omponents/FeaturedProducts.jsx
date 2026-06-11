@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 import Link from "next/link";
+import ProductCard from "@/omponents/ProductCard";
 
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -16,7 +17,7 @@ const FeaturedProducts = () => {
     const fetchProducts = async () => {
       try {
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_PROD}/products`, {
-          cache: "no-store", // always fresh data
+          cache: "no-store",
         });
         const data = await res.json();
         setAllProducts(data || []);
@@ -71,45 +72,8 @@ const FeaturedProducts = () => {
           ) : (
             AllProducts.map((product) => (
               <SwiperSlide key={product._id}>
-                <div className="bg-white p-4 flex flex-col border border-gray-100 hover:shadow-lg transition group relative mb-4">
-
-                  {/* Discount badge */}
-                  <div className="absolute top-2 left-2 bg-[#F05A2D] text-white text-[11px] px-3 py-1 rounded-br-xl font-semibold">
-                    -{product.pricing?.discountPercent || 0}%
-                  </div>
-
-                  {/* Image */}
-                  <div className="h-52 flex items-center justify-center mb-4 overflow-hidden rounded-md bg-gray-50">
-                    <img
-                      src={product.media?.thumbnail}
-                      alt={product.title}
-                      className="h-full w-full object-contain group-hover:scale-110 transition duration-300"
-                    />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-[14px] font-semibold text-gray-900 mb-3 line-clamp-2 group-hover:text-blue-600">
-                    {product.title}
-                  </h3>
-
-                  {/* Price */}
-                  <div className="mt-auto border-t pt-3 flex items-center justify-between">
-                    <div>
-                      <p className="text-[#F05A2D] font-bold text-[16px]">
-                        {product.pricing?.salePrice || product.pricing?.price}৳
-                      </p>
-
-                      <p className="text-gray-400 text-[12px] line-through">
-                        {product.pricing?.price}৳
-                      </p>
-                    </div>
-
-                    {/* <Link href={`/products/${product._id}`}> */}
-                      <button className="bg-blue-600 hover:bg-blue-700 text-white text-[12px] px-3 py-1 rounded">
-                        Buy
-                      </button>
-                    {/* </Link> */}
-                  </div>
+                <div className="mb-4">
+                  <ProductCard product={product} showSpecs={false} />
                 </div>
               </SwiperSlide>
             ))

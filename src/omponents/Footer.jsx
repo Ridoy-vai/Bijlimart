@@ -1,10 +1,48 @@
-import Link from "next/link";
 import {
   FaWhatsapp,
   FaFacebookF,
   FaFacebookMessenger,
   FaYoutube,
 } from "react-icons/fa";
+import SocialLink from "@/omponents/SocialLink";
+import FooterLinkSection from "@/omponents/FooterLinkSection";
+
+const SOCIAL_LINKS = [
+  { href: "#", icon: <FaWhatsapp /> },
+  { href: "#", icon: <FaFacebookF /> },
+  { href: "#", icon: <FaFacebookMessenger /> },
+  { href: "#", icon: <FaYoutube /> },
+];
+
+const FOOTER_SECTIONS = [
+  {
+    title: "About",
+    links: [
+      { href: "#", label: "About Us" },
+      { href: "#", label: "Privacy Policy" },
+      { href: "#", label: "Refund Policy" },
+      { href: "#", label: "Contact Us" },
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      { href: "#", label: "Contact Us" },
+      { href: "#", label: "WhatsApp" },
+      { href: "#", label: "Facebook" },
+      { href: "#", label: "YouTube" },
+    ],
+  },
+  {
+    title: "Navigation",
+    links: [
+      { href: "#", label: "Shop" },
+      { href: "#", label: "Track Order" },
+      { href: "#", label: "Deals & Offers" },
+      { href: "#", label: "Deals & Offers" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
@@ -24,112 +62,24 @@ export default function Footer() {
             </p>
 
             <div className="flex items-center gap-3 mt-10">
-              <a
-                href="#"
-                className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#ff5a2c] text-xl hover:scale-105 transition"
-              >
-                <FaWhatsapp />
-              </a>
-
-              <a
-                href="#"
-                className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#ff5a2c] text-xl hover:scale-105 transition"
-              >
-                <FaFacebookF />
-              </a>
-
-              <a
-                href="#"
-                className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#ff5a2c] text-xl hover:scale-105 transition"
-              >
-                <FaFacebookMessenger />
-              </a>
-
-              <a
-                href="#"
-                className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#ff5a2c] text-xl hover:scale-105 transition"
-              >
-                <FaYoutube />
-              </a>
+              {SOCIAL_LINKS.map((social, i) => (
+                <SocialLink key={i} href={social.href} icon={social.icon} />
+              ))}
             </div>
           </div>
 
-          {/* About */}
-          <div className="lg:ml-10">
-            <h3 className="text-[#ff5a2c] text-3xl font-bold uppercase mb-4">
-              About
-            </h3>
-
-            <div className="w-28 h-[1px] bg-white mb-6"></div>
-
-            <ul className="space-y-3 text-xl">
-              <li>
-                <Link href="#">About Us</Link>
-              </li>
-              <li>
-                <Link href="#">Privacy Policy</Link>
-              </li>
-              <li>
-                <Link href="#">Refund Policy</Link>
-              </li>
-              <li>
-                <Link href="#">Contact Us</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Support */}
-          <div>
-            <h3 className="text-[#ff5a2c] text-3xl font-bold uppercase mb-4">
-              Support
-            </h3>
-
-            <div className="w-28 h-[1px] bg-white mb-6"></div>
-
-            <ul className="space-y-3 text-xl">
-              <li>
-                <Link href="#">Contact Us</Link>
-              </li>
-              <li>
-                <Link href="#">WhatsApp</Link>
-              </li>
-              <li>
-                <Link href="#">Facebook</Link>
-              </li>
-              <li>
-                <Link href="#">YouTube</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <h3 className="text-[#ff5a2c] text-3xl font-bold mb-4">
-              Navigation
-            </h3>
-
-            <div className="w-28 h-[1px] bg-white mb-6"></div>
-
-            <ul className="space-y-3 text-xl">
-              <li>
-                <Link href="#">Shop</Link>
-              </li>
-              <li>
-                <Link href="#">Track Order</Link>
-              </li>
-              <li>
-                <Link href="#">Deals & Offers</Link>
-              </li>
-              <li>
-                <Link href="#">Deals & Offers</Link>
-              </li>
-            </ul>
-          </div>
+          {FOOTER_SECTIONS.map((section) => (
+            <FooterLinkSection
+              key={section.title}
+              title={section.title}
+              links={section.links}
+            />
+          ))}
         </div>
 
         {/* Bottom */}
         <div className="border-t border-white/20 mt-16 pt-10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xl">© 2026 BijliMart</p>
+          <p className="text-xl">&copy; 2026 BijliMart</p>
 
           <p className="text-[#ff5a2c] text-xl font-semibold">
             Design by borbila

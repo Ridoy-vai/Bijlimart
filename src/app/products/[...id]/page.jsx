@@ -1,12 +1,13 @@
 "use client";
 
-import { useParams } from "next/navigation"; // useParams ব্যবহার করতে হবে
+import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import LoadingSpinner from "@/omponents/LoadingSpinner";
+import { fetchProductById } from "@/lib/api";
 
 const ProductDetails = () => {
-  const params = useParams(); // URL থেকে params নিচ্ছি
-  const id = params.id; // আপনার ফোল্ডার নাম [id] হলে এখানে id হবে
-  console.log("Product ID from URL:", id); // Debugging: ID সঠিকভাবে আসছে কিনা চেক করছি
+  const params = useParams();
+  const id = params.id;
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -14,13 +15,9 @@ const ProductDetails = () => {
   useEffect(() => {
     if (!id) return;
 
-    const fetchProduct = async () => {
+    const loadProduct = async () => {
       try {
-        const res = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL_PROD}/products/${id}`
-        );
-
-        const data = await res.json();
+        const data = await fetchProductById(id);
         setProduct(data);
       } catch (error) {
         console.error("Error fetching product:", error);
@@ -29,16 +26,11 @@ const ProductDetails = () => {
       }
     };
 
-    fetchProduct();
+    loadProduct();
   }, [id]);
 
   if (loading) {
-    return (
-      <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600"></div>
-        <span className="ml-3 text-xl font-semibold">Loading...</span>
-      </div>
-    );
+    return <LoadingSpinner />;
   }
 
   if (!product) {
@@ -100,7 +92,7 @@ const ProductDetails = () => {
               Brand: <span className="font-bold text-gray-800">{brand}</span>
             </p>
             <div className="flex items-center gap-1 bg-yellow-50 px-2 py-1 rounded">
-              <span className="text-yellow-500 text-lg">★</span>
+              <span className="text-yellow-500 text-lg">&#9733;</span>
               <span className="font-bold text-gray-700">{rating}</span>
             </div>
             <p className="text-sm text-gray-400">SKU: {inventory?.sku}</p>
@@ -109,17 +101,17 @@ const ProductDetails = () => {
           <div className="mt-8">
             <div className="flex items-center gap-4">
               <span className="text-5xl font-black text-blue-600">
-                ৳{pricing?.salePrice?.toLocaleString()}
+                &#2547;{pricing?.salePrice?.toLocaleString()}
               </span>
               <div className="flex flex-col">
-                <span className="text-lg text-gray-400 line-through">৳{pricing?.price?.toLocaleString()}</span>
+                <span className="text-lg text-gray-400 line-through">&#2547;{pricing?.price?.toLocaleString()}</span>
                 <span className="text-red-500 font-bold text-sm bg-red-50 px-2 py-0.5 rounded">
                   {pricing?.discountPercent}% OFF
                 </span>
               </div>
             </div>
             <p className={`mt-3 font-medium ${inventory?.stock > 0 ? 'text-green-600' : 'text-red-500'}`}>
-              ● {inventory?.stock > 0 ? `In Stock (${inventory.stock} units)` : 'Out of Stock'}
+              &#9679; {inventory?.stock > 0 ? `In Stock (${inventory.stock} units)` : 'Out of Stock'}
             </p>
           </div>
 

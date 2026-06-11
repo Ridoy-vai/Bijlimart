@@ -3,10 +3,32 @@ import { AiOutlineSearch } from "react-icons/ai";
 import { BsGift } from "react-icons/bs";
 import { IoPerson } from "react-icons/io5";
 import { PiLightningFill } from "react-icons/pi";
-import { HiOutlineShoppingCart } from "react-icons/hi2";
-import { HiMenuAlt3 } from "react-icons/hi";
 import { useState } from "react";
 import Link from "next/link";
+import NavActionButton from "@/omponents/NavActionButton";
+import CartButton from "@/omponents/CartButton";
+
+const NAV_ACTIONS = [
+  {
+    key: "offers",
+    icon: <BsGift className="text-[#F15A24] text-2xl" />,
+    title: "Offers",
+    subtitle: "Latest Offers",
+  },
+  {
+    key: "ramadan",
+    icon: <PiLightningFill className="text-[#F15A24] text-2xl" />,
+    title: "Ramadan Deal",
+    subtitle: "Special Deals",
+  },
+  {
+    key: "account",
+    icon: <IoPerson className="text-[#F15A24] text-2xl" />,
+    title: "Account",
+    subtitle: <>Register or{" "}<span className="text-[#1B4FD8]">Login</span></>,
+    mobileSubtitle: "Register or Login",
+  },
+];
 
 const Navbar = () => {
   const [openMenu, setOpenMenu] = useState(false);
@@ -23,7 +45,9 @@ const Navbar = () => {
             onClick={() => setOpenMenu(!openMenu)}
             className="lg:hidden text-3xl text-gray-700"
           >
-            <HiMenuAlt3 />
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
           </button>
 
           {/* Logo */}
@@ -55,88 +79,28 @@ const Navbar = () => {
         {/* DESKTOP RIGHT SIDE */}
         <div className="hidden lg:flex items-center gap-8">
           <Link href="/addProduct">
-          <button className="flex items-center gap-3 group">
-            <BsGift className="text-[#F15A24] text-2xl" />
-            <div className="text-left leading-tight">
-              <h3 className="text-[16px] font-bold text-[#1F2937]">
-                Add Product
-              </h3>
-              <p className="text-[13px] text-gray-500">
-                Product Management
-              </p>
-            </div>
-          </button>
+            <NavActionButton
+              icon={<BsGift className="text-[#F15A24] text-2xl" />}
+              title="Add Product"
+              subtitle="Product Management"
+            />
           </Link>
-l
-          {/* Offers */}
-          <button className="flex items-center gap-3 group">
-            <BsGift className="text-[#F15A24] text-2xl" />
 
-            <div className="text-left leading-tight">
-              <h3 className="text-[16px] font-bold text-[#1F2937]">
-                Offers
-              </h3>
+          {NAV_ACTIONS.map((action) => (
+            <NavActionButton
+              key={action.key}
+              icon={action.icon}
+              title={action.title}
+              subtitle={action.subtitle}
+            />
+          ))}
 
-              <p className="text-[13px] text-gray-500">
-                Latest Offers
-              </p>
-            </div>
-          </button>
-
-          {/* Ramadan Deal */}
-          <button className="flex items-center gap-3 group">
-            <PiLightningFill className="text-[#F15A24] text-2xl" />
-
-            <div className="text-left leading-tight">
-              <h3 className="text-[16px] font-bold text-[#1F2937]">
-                Ramadan Deal
-              </h3>
-
-              <p className="text-[13px] text-gray-500">
-                Special Deals
-              </p>
-            </div>
-          </button>
-
-          {/* Account */}
-          <button className="flex items-center gap-3 group">
-            <IoPerson className="text-[#F15A24] text-2xl" />
-
-            <div className="text-left leading-tight">
-              <h3 className="text-[16px] font-bold text-[#1F2937]">
-                Account
-              </h3>
-
-              <p className="text-[13px] text-gray-500">
-                Register or{" "}
-                <span className="text-[#1B4FD8]">Login</span>
-              </p>
-            </div>
-          </button>
-
-          {/* Cart */}
-          <button className="relative w-[42px] h-[42px] rounded-full bg-[#3346C7] flex items-center justify-center">
-
-            <HiOutlineShoppingCart className="text-white text-[24px]" />
-
-            <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#F15A24] text-white text-[11px] font-bold flex items-center justify-center">
-              0
-            </span>
-
-          </button>
+          <CartButton size="desktop" />
         </div>
 
         {/* MOBILE CART */}
         <div className="flex lg:hidden items-center">
-          <button className="relative w-[40px] h-[40px] rounded-full bg-[#3346C7] flex items-center justify-center">
-
-            <HiOutlineShoppingCart className="text-white text-[22px]" />
-
-            <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#F15A24] text-white text-[10px] font-bold flex items-center justify-center">
-              0
-            </span>
-
-          </button>
+          <CartButton size="mobile" />
         </div>
       </div>
 
@@ -161,52 +125,15 @@ l
         }`}
       >
         <div className="px-4 flex flex-col gap-5">
-
-          {/* Offers */}
-          <button className="flex items-center gap-3">
-            <BsGift className="text-[#F15A24] text-2xl" />
-
-            <div className="text-left">
-              <h3 className="font-bold text-gray-800">
-                Offers
-              </h3>
-
-              <p className="text-sm text-gray-500">
-                Latest Offers
-              </p>
-            </div>
-          </button>
-
-          {/* Ramadan */}
-          <button className="flex items-center gap-3">
-            <PiLightningFill className="text-[#F15A24] text-2xl" />
-
-            <div className="text-left">
-              <h3 className="font-bold text-gray-800">
-                Ramadan Deal
-              </h3>
-
-              <p className="text-sm text-gray-500">
-                Special Deals
-              </p>
-            </div>
-          </button>
-
-          {/* Account */}
-          <button className="flex items-center gap-3">
-            <IoPerson className="text-[#F15A24] text-2xl" />
-
-            <div className="text-left">
-              <h3 className="font-bold text-gray-800">
-                Account
-              </h3>
-
-              <p className="text-sm text-gray-500">
-                Register or Login
-              </p>
-            </div>
-          </button>
-
+          {NAV_ACTIONS.map((action) => (
+            <NavActionButton
+              key={action.key}
+              icon={action.icon}
+              title={action.title}
+              subtitle={action.mobileSubtitle || action.subtitle}
+              compact
+            />
+          ))}
         </div>
       </div>
     </nav>
