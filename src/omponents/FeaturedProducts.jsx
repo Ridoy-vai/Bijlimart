@@ -16,12 +16,16 @@ const FeaturedProducts = () => {
     const fetchProducts = async () => {
       try {
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_PROD}/products`, {
-          cache: "no-store", // always fresh data
+          cache: "no-store",
         });
+
+        if (!res.ok) {
+          throw new Error(`Failed to fetch products (status ${res.status})`);
+        }
+
         const data = await res.json();
         setAllProducts(data || []);
-      } catch (error) {
-        console.log(error);
+      } catch {
         setAllProducts([]);
       }
     };

@@ -100,13 +100,24 @@ export default function ProductAddForm() {
       prev.map((v) => (v.id === id ? { ...v, [key]: value } : v))
     );
 
+  const MAX_TEXT_LENGTH = 500;
+  const MAX_TITLE_LENGTH = 200;
+
+  const sanitizeText = (str) => str.replace(/[<>]/g, "");
+
   const validate = () => {
     const e = {};
     if (!form.title) e.title = "Required";
+    else if (form.title.length > MAX_TITLE_LENGTH) e.title = `Max ${MAX_TITLE_LENGTH} characters`;
     if (!form.sku) e.sku = "Required";
     if (!form.category) e.category = "Required";
     if (!form.price) e.price = "Required";
+    else if (Number(form.price) <= 0) e.price = "Must be positive";
+    if (form.salePrice && Number(form.salePrice) < 0) e.salePrice = "Cannot be negative";
     if (!form.stock) e.stock = "Required";
+    else if (Number(form.stock) < 0) e.stock = "Cannot be negative";
+    if (form.rating && (Number(form.rating) < 0 || Number(form.rating) > 5)) e.rating = "Must be 0–5";
+    if (form.thumbnail && !/^https:\/\/.+/i.test(form.thumbnail)) e.thumbnail = "Must be a valid HTTPS URL";
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -116,17 +127,22 @@ export default function ProductAddForm() {
     setTimeout(() => setToast(null), 3500);
   };
 
+  const DANGEROUS_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
   const buildDoc = () => {
-    const extraSpecs = {};
+    const extraSpecs = Object.create(null);
     form.specExtra.split("\n").forEach((line) => {
       const [k, ...rest] = line.split(":");
-      if (k && rest.length) extraSpecs[k.trim()] = rest.join(":").trim();
+      const key = k?.trim();
+      if (key && rest.length && !DANGEROUS_KEYS.has(key)) {
+        extraSpecs[key] = rest.join(":").trim();
+      }
     });
 
     return {
-      title: form.title,
+      title: sanitizeText(form.title).slice(0, MAX_TITLE_LENGTH),
       slug: form.slug,
-      brand: form.brand,
+      brand: sanitizeText(form.brand).slice(0, MAX_TEXT_LENGTH),
       category: form.category,
       subcategory: form.subcategory,
       tags,
@@ -212,13 +228,11 @@ export default function ProductAddForm() {
       }
 
       const result = await res.json();
-      console.log("Product added:", result);
       showToast("Product added successfully!");
 
       // Reset form after successful submit
       handleReset();
     } catch (err) {
-      console.error("Error adding product:", err);
       showToast(err.message || "Failed to add product", "error");
     } finally {
       setLoading(false);
